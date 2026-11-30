@@ -1,26 +1,20 @@
 // ============================================
-// LoginPage - Landing-Page Style Auth
-// ============================================
-// Top hero banner with value prop + features,
-// form card below. Inspired by Pramp/Interviewing.io.
-// Reference: useState, useContext, useNavigate - reference-react.md
-// Reference: React Icons - reference-react.md
+// LoginPage - Clean Side-by-Side Split Auth
 // ============================================
 
 import { useState, useEffect, useContext } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext.jsx';
 import { register, emailLogin } from '../../services/authService.js';
 import { ButtonLoader } from '../../components/common/Loading';
 import {
   BsCameraVideo,
   BsMicFill,
-  BsFileEarmarkTextFill,
   BsCodeSlash,
   BsBarChartFill,
   BsShieldCheck,
-  BsPeopleFill,
-  BsStars,
+  BsCheck2Circle,
+  BsArrowLeft,
 } from 'react-icons/bs';
 import toast from 'react-hot-toast';
 import './index.css';
@@ -38,14 +32,12 @@ function LoginPage() {
   const { user, login } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  // If user is already logged in, redirect directly to dashboard
   useEffect(() => {
     if (user) {
       navigate('/', { replace: true });
     }
   }, [user, navigate]);
 
-  // Sync mode search param with tab state
   useEffect(() => {
     if (mode === 'signup') {
       setIsSignUp(true);
@@ -54,7 +46,6 @@ function LoginPage() {
     }
   }, [mode]);
 
-  // Handle form submission - Reference: async/await - reference-javascript.md
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -81,158 +72,198 @@ function LoginPage() {
   };
 
   return (
-    <div className="login-page">
-      {/* ---- Top Nav Bar ---- */}
-      <nav className="login-nav">
-        <div className="login-nav-brand">
-          <div className="brand-icon-box">
-            <BsCameraVideo className="login-nav-icon" />
-          </div>
-          <span className="login-nav-name">AI Mock Interview</span>
-        </div>
-      </nav>
-
-      {/* ---- Hero Banner ---- */}
-      <div className="login-hero">
-        <div className="hero-sparkle-pill">
-          <BsStars className="sparkle-icon" />
-          <span>Gemini AI Practice Engine</span>
+    <div className="auth-split-page">
+      {/* ---- Left Side: Brand & Mock Interview Preview ---- */}
+      <aside className="auth-left-panel">
+        <div className="auth-left-top">
+          <Link to="/" className="auth-brand-link">
+            <div className="auth-brand-icon">
+              <BsCameraVideo />
+            </div>
+            <span className="auth-brand-name">MockAI Studio</span>
+          </Link>
+          <Link to="/" className="auth-home-pill">
+            <BsArrowLeft />
+            <span>Home</span>
+          </Link>
         </div>
 
-        <h1 className="login-hero-heading">
-          Ace Your Next <span className="login-hero-accent">Technical Interview</span>
-        </h1>
-        <p className="login-hero-tagline">
-          Practice with an interactive AI interviewer that speaks, listens, evaluates code, and provides actionable performance scoring.
-        </p>
+        <div className="auth-left-body">
+          <span className="auth-left-kicker">Technical Interview Practice</span>
+          <h1 className="auth-left-heading">
+            Practice like it&apos;s the real loop.
+          </h1>
+          <p className="auth-left-desc">
+            Run realistic voice interviews, write code in a live browser IDE, and get structured feedback before your actual screening.
+          </p>
 
-        {/* Feature pills */}
-        <div className="login-hero-features">
-          <div className="login-hero-pill">
-            <BsMicFill className="login-pill-icon" />
-            <span className="login-pill-text">Voice Interviews</span>
-          </div>
-          <div className="login-hero-pill">
-            <BsFileEarmarkTextFill className="login-pill-icon" />
-            <span className="login-pill-text">Resume Analysis</span>
-          </div>
-          <div className="login-hero-pill">
-            <BsCodeSlash className="login-pill-icon" />
-            <span className="login-pill-text">Live Coding Evaluation</span>
-          </div>
-          <div className="login-hero-pill">
-            <BsBarChartFill className="login-pill-icon" />
-            <span className="login-pill-text">AI Scorecard</span>
+          <div className="auth-feature-list">
+            <div className="auth-feature-item">
+              <div className="auth-feature-icon">
+                <BsMicFill />
+              </div>
+              <div>
+                <h4>Voice &amp; Webcam Simulation</h4>
+                <p>Natural speech synthesis with live audio waveforms.</p>
+              </div>
+            </div>
+            <div className="auth-feature-item">
+              <div className="auth-feature-icon">
+                <BsCodeSlash />
+              </div>
+              <div>
+                <h4>Multi-Language Code Studio</h4>
+                <p>Solve challenges in JS, Python, Java, or C++.</p>
+              </div>
+            </div>
+            <div className="auth-feature-item">
+              <div className="auth-feature-icon">
+                <BsBarChartFill />
+              </div>
+              <div>
+                <h4>Executive Scorecard</h4>
+                <p>3-axis evaluation with senior engineer reference answers.</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* ---- Form Card ---- */}
-      <div className="login-form-wrapper">
-        <div className="login-card glass-card">
-          {/* Tab Switcher */}
-          <div className="login-tabs">
-            <button
-              type="button"
-              className={`login-tab ${!isSignUp ? 'login-tab-active' : ''}`}
-              onClick={() => setIsSignUp(false)}
+        <div className="auth-left-footer">
+          <BsShieldCheck />
+          <span>Encrypted JWT sessions &amp; private interview history</span>
+        </div>
+      </aside>
+
+      {/* ---- Right Side: Clean White Sign In / Create Account Form ---- */}
+      <main className="auth-right-panel">
+        {/* Mobile Header (shown when left panel is hidden) */}
+        <div className="auth-mobile-header">
+          <Link to="/" className="auth-mobile-brand">
+            <div className="auth-brand-icon auth-brand-icon-sm">
+              <BsCameraVideo />
+            </div>
+            <span>MockAI Studio</span>
+          </Link>
+          <Link to="/" className="auth-mobile-back">
+            <BsArrowLeft /> Back
+          </Link>
+        </div>
+
+        <div className="auth-form-container">
+          <div key={isSignUp ? 'head-signup' : 'head-login'} className="auth-form-head auth-mode-switch">
+            <h2>{isSignUp ? 'Create your account' : 'Welcome back'}</h2>
+            <p>
+              {isSignUp
+                ? 'Start your free mock interview practice in seconds.'
+                : 'Sign in to access your dashboard, history, and scorecards.'}
+            </p>
+          </div>
+
+          <div className="auth-card">
+            <div className="auth-tabs" role="tablist">
+              <span
+                className={`auth-tab-indicator ${isSignUp ? 'is-signup' : ''}`}
+                aria-hidden="true"
+              />
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!isSignUp}
+                className={`auth-tab ${!isSignUp ? 'active' : ''}`}
+                onClick={() => setIsSignUp(false)}
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isSignUp}
+                className={`auth-tab ${isSignUp ? 'active' : ''}`}
+                onClick={() => setIsSignUp(true)}
+              >
+                Create Account
+              </button>
+            </div>
+
+            <form
+              key={isSignUp ? 'form-signup' : 'form-login'}
+              onSubmit={handleSubmit}
+              className={`auth-form ${isSignUp ? 'auth-slide-right' : 'auth-slide-left'}`}
             >
-              Sign In
-            </button>
-            <button
-              type="button"
-              className={`login-tab ${isSignUp ? 'login-tab-active' : ''}`}
-              onClick={() => setIsSignUp(true)}
-            >
-              Create Account
-            </button>
-          </div>
+              {isSignUp && (
+                <div className="auth-field">
+                  <label htmlFor="name" className="auth-label">Full Name</label>
+                  <input
+                    id="name"
+                    type="text"
+                    className="auth-input"
+                    placeholder="e.g. Alex Smith"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                  />
+                </div>
+              )}
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="login-form">
-            {isSignUp && (
-              <div className="login-field">
-                <label htmlFor="name" className="login-label">Full Name</label>
+              <div className="auth-field">
+                <label htmlFor="email" className="auth-label">Email Address</label>
                 <input
-                  id="name"
-                  type="text"
-                  className="login-input"
-                  placeholder="e.g. Alex Smith"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  id="email"
+                  type="email"
+                  className="auth-input"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   required
                 />
               </div>
-            )}
 
-            <div className="login-field">
-              <label htmlFor="email" className="login-label">Email Address</label>
-              <input
-                id="email"
-                type="email"
-                className="login-input"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
+              <div className="auth-field">
+                <label htmlFor="password" className="auth-label">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  className="auth-input"
+                  placeholder="Min. 6 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                />
+              </div>
 
-            <div className="login-field">
-              <label htmlFor="password" className="login-label">Password</label>
-              <input
-                id="password"
-                type="password"
-                className="login-input"
-                placeholder="Min. 6 characters"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                minLength={6}
-              />
-            </div>
-
-            <ButtonLoader
-              type="submit"
-              className="login-submit-btn"
-              loading={loading}
-              loadingText={isSignUp ? 'Creating Account...' : 'Signing In...'}
-            >
-              {isSignUp ? 'Create Account' : 'Sign In'}
-            </ButtonLoader>
-
-            {!isSignUp && (
-              <button
-                type="button"
-                className="demo-autofill-btn"
-                onClick={() => {
-                  setEmail('candidate.demo@example.com');
-                  setPassword('Password123!');
-                  toast.success('Loaded test credentials for Candidate Demo');
-                }}
+              <ButtonLoader
+                type="submit"
+                className="auth-submit-btn"
+                loading={loading}
+                loadingText={isSignUp ? 'Creating Account...' : 'Signing In...'}
               >
-                <span>⚡ Fill Demo Credentials</span>
-              </button>
-            )}
-          </form>
-        </div>
+                {isSignUp ? 'Create Account' : 'Sign In'}
+              </ButtonLoader>
 
-        {/* Trust Indicators */}
-        <div className="login-trust">
-          <div className="login-trust-item">
-            <BsShieldCheck className="login-trust-icon" />
-            <span className="login-trust-text">Encrypted & Private</span>
+              {!isSignUp && (
+                <button
+                  type="button"
+                  className="auth-demo-btn"
+                  onClick={() => {
+                    setEmail('candidate.demo@example.com');
+                    setPassword('Password123!');
+                    toast.success('Loaded test credentials for Candidate Demo');
+                  }}
+                >
+                  Fill Demo Credentials
+                </button>
+              )}
+            </form>
           </div>
-          <div className="login-trust-item">
-            <BsPeopleFill className="login-trust-icon" />
-            <span className="login-trust-text">10,000+ Mock Sessions</span>
-          </div>
-          <div className="login-trust-item">
-            <BsBarChartFill className="login-trust-icon" />
-            <span className="login-trust-text">Instant AI Feedback</span>
+
+          <div className="auth-trust-row">
+            <span><BsCheck2Circle /> Free Practice</span>
+            <span><BsCheck2Circle /> No Credit Card</span>
+            <span><BsCheck2Circle /> Instant Feedback</span>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

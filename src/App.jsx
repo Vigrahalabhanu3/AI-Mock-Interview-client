@@ -1,5 +1,5 @@
-import { useContext } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { useContext, useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { AuthContext } from './context/AuthContext.jsx';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
@@ -40,9 +40,16 @@ function RootRoute() {
 }
 
 function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname]);
+
   return (
     <div className="app-shell">
-      <Routes>
+      <div key={location.pathname} className="page-route-transition">
+        <Routes location={location}>
         <Route path="/" element={<RootRoute />} />
         <Route path="/landing" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -110,7 +117,8 @@ function App() {
 
         <Route path="/404" element={<NotFoundPage />} />
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+        </Routes>
+      </div>
     </div>
   );
 }
